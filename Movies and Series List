@@ -1,0 +1,93 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class Movie {
+  final String title;
+  final String type; 
+  final double rating; 
+  final String review;
+
+  Movie({
+    required this.title,
+    required this.type,
+    required this.rating,
+    required this.review,
+  });
+}
+
+class MyApp extends StatelessWidget {
+  final List<Movie> movies = [
+    Movie(
+      title: 'Game of Thrones',
+      type: 'Series',
+      rating: 9.3,
+      review:
+          'An epic fantasy series with a gripping plot and deep characters.',
+    ),
+    Movie(
+      title: 'Inception',
+      type: 'Movie',
+      rating: 8.8,
+      review:
+          'A smart and fast-paced movie about dreams and reality by Christopher Nolan.',
+    ),
+    Movie(
+      title: 'Sherlock',
+      type: 'Series',
+      rating: 9.1,
+      review:
+          'A modern adaptation of Sherlock Holmes stories with a great cast.',
+    ),
+    Movie(
+      title: 'The Dark Knight',
+      type: 'Movie',
+      rating: 9.0,
+      review:
+          'One of the best Batman movies featuring an outstanding performance by Heath Ledger.',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Movies and Series List',
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('Movies and Series'),
+        ),
+        body: ListView.builder(
+          itemCount: movies.length,
+          itemBuilder: (context, index) {
+            final movie = movies[index];
+            return Card(
+              margin: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              child: ListTile(
+                contentPadding: EdgeInsets.all(10),
+                title: Text(
+                  '${movie.title} (${movie.type})',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Icon(Icons.star, color: Colors.amber, size: 16),
+                        SizedBox(width: 4),
+                        Text(movie.rating.toString()),
+                      ],
+                    ),
+                    SizedBox(height: 8),
+                    Text(movie.review),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
